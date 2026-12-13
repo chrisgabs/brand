@@ -1,6 +1,6 @@
 {
   "name": "bayquen-brand-svelte",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Blueprint brand components for Svelte 5. Plain source, no build step.",
   "type": "module",
   "svelte": "./index.js",

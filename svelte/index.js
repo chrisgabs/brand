@@ -13,4 +13,7 @@ export { default as GridBackground } from './GridBackground.svelte';
 export { default as PixelAvatar } from './PixelAvatar.svelte';
 export { default as SpotlightReveal } from './SpotlightReveal.svelte';
 export { default as Lightbox } from './Lightbox.svelte';
+export { default as Pagination } from './Pagination.svelte';
+export { default as Drawer } from './Drawer.svelte';
+export { pageItems } from './pagination.js';
 export { avatarGrid, seedFor, hashName, mulberry32, EYES } from './avatar.js';
