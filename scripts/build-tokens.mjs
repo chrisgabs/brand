@@ -35,7 +35,21 @@ for (const t of flat) {
   if (g !== group) { out += `\n  /* ${g} */\n`; group = g; }
   out += `  ${name(t.path)}: ${css(t)};\n`;
 }
-out += `\n  /* semantic aliases */\n  --accent: var(--color-accent);\n}\n`;
+const aliases = {
+  accent: 'color-accent', ink: 'color-ink', paper: 'color-paper', surface: 'color-surface', wash: 'color-wash',
+  text: 'color-text', muted: 'color-muted', line: 'color-line', iris: 'color-iris', overlay: 'color-overlay',
+  grid: 'color-grid', 'code-string': 'color-code-string', 'on-accent': 'color-surface',
+  'font-sans': 'font-family-sans', 'font-mono': 'font-family-mono',
+  'duration-fast': 'motion-duration-fast', 'duration-base': 'motion-duration-base',
+  'duration-panel': 'motion-duration-panel', 'duration-reveal': 'motion-duration-reveal',
+  'layout-mark': 'mark-corner'
+};
+const defined = new Set(flat.map((t) => name(t.path).slice(2)));
+for (const [a, target] of Object.entries(aliases)) {
+  if (!defined.has(target)) throw new Error(`alias --${a} points to missing token --${target}`);
+  if (defined.has(a)) throw new Error(`alias --${a} collides with a token`);
+}
+out += `\n  /* semantic aliases (short names used by svelte/ components) */\n${Object.entries(aliases).map(([a, target]) => `  --${a}: var(--${target});`).join('\n')}\n}\n`;
 out += `\n.bp-grid {\n  background-color: var(--color-paper);\n  background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);\n  background-size: var(--layout-grid) var(--layout-grid);\n}\n`;
 out += `\n@media (prefers-reduced-motion: reduce) {\n  :root { --motion-duration-fast: 0ms; --motion-duration-base: 0ms; --motion-duration-panel: 0ms; --motion-duration-reveal: 0ms; --motion-duration-pixel: 0ms; }\n}\n`;
 mkdirSync(join(root, 'dist'), { recursive: true });

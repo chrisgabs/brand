@@ -1,5 +1,5 @@
 <script>
-	import { pageItems } from './pagination.js';
+	import { pageItems, pageText, pageName } from './pagination.js';
 
 	/**
 	 * Prev / next with numbered pages. `page` is 1-based and bindable; `pages` is the total.
@@ -46,7 +46,7 @@
 			{#if p === null}
 				<span class="gap" aria-hidden="true">…</span>
 			{:else}
-				{@render control(p, String(p).padStart(2, '0'), `Page ${p}`, false, p === page)}
+				{@render control(p, pageText(p), pageName(p), false, p === page)}
 			{/if}
 		{/each}
 		{@render control(page + 1, '→', 'Next page', page >= pages, false)}

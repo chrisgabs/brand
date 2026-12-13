@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pageItems } from '../pagination.js';
+import { pageItems, pageText, pageName } from '../pagination.js';
 
 test('few pages show every number', () => {
 	assert.deepEqual(pageItems(1, 3), [1, 2, 3]);
@@ -20,4 +20,10 @@ test('siblings widens the window', () => {
 
 test('single page', () => {
 	assert.deepEqual(pageItems(1, 1), [1]);
+});
+
+test('page button name starts with its visible text (WCAG 2.5.3)', () => {
+	for (const p of [1, 2, 10, 128]) assert.ok(pageName(p).startsWith(pageText(p)));
+	assert.equal(pageName(1), '01, page 1');
+	assert.equal(pageName(12), '12, page 12');
 });

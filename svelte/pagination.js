@@ -19,3 +19,13 @@ export function pageItems(page, total, siblings = 1) {
 	}
 	return out;
 }
+
+/** Visible text of a page button: zero-padded, e.g. 1 -> "01". */
+export function pageText(p) {
+	return String(p).padStart(2, '0');
+}
+
+/** Accessible name of a page button. Starts with the visible text so it satisfies WCAG 2.5.3 (label in name). */
+export function pageName(p) {
+	return `${pageText(p)}, page ${p}`;
+}
