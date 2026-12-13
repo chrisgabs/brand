@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+svelte/node_modules/
+svelte/package-lock.json
+svelte/.out/

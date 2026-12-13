@@ -12,13 +12,15 @@ The look is called **Blueprint**: flat, thin-lined, square-cornered, set on a fa
 | `guidelines/BRAND.md` | Principles, voice, usage rules, components and patterns, dos and don'ts. |
 | `assets/` | SVG logo mark (color and one-color), grid and hexagon patterns, the generated pixel avatar. |
 | `dist/` | Generated from the tokens: `tokens.css` (CSS variables) and `tailwind-preset.cjs`. Committed so consumers do not need to build. |
+| `svelte/` | Svelte 5 components for the system (plain source, no build step). See `svelte/README.md`. |
 | `reference/index.html` | One-page visual reference. Open it in a browser. |
 | `scripts/` | Zero-dependency Node scripts that generate `dist/` and the assets. |
 
 ## Use it
 
 - **Anything that reads JSON or tokens** (Figma variables, Style Dictionary, slide themes): read `tokens/tokens.json`.
-- **A website:** import `dist/tokens.css`, or add `dist/tailwind-preset.cjs` as a Tailwind preset (`presets: [require('bayquen-brand/dist/tailwind-preset.cjs')]`).
+- **A Svelte or SvelteKit site:** use the components in `svelte/` together with `dist/tokens.css`.
+- **Any other website:** import `dist/tokens.css`, or add `dist/tailwind-preset.cjs` as a Tailwind preset (`presets: [require('bayquen-brand/dist/tailwind-preset.cjs')]`).
 - **A document, slide or poster:** follow `guidelines/BRAND.md`; the hex values and font names are in the tokens.
 - **An AI assistant:** point it at `CLAUDE.md`, `guidelines/BRAND.md` and `tokens/tokens.json`.
 
@@ -30,4 +32,4 @@ The look is called **Blueprint**: flat, thin-lined, square-cornered, set on a fa
 
 ## Status
 
-Version 0.1. Extracted from the portfolio redesign. The website's component implementations (Svelte) are not in this repo yet; they are described as specs in `guidelines/BRAND.md`.
+Version 0.2. Extracted from the portfolio redesign. Svelte 5 components live in `svelte/`; other platforms follow the specs in `guidelines/BRAND.md`.

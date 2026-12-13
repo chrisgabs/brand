@@ -1,10 +1,11 @@
 {
   "name": "bayquen-brand",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Personal brand design system: Blueprint tokens, guidelines and assets.",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-tokens.mjs && node scripts/patterns.mjs && node scripts/avatar.mjs \"Christian Bayquen\" 0 > assets/avatar-christian-bayquen.svg"
+    "build": "node scripts/build-tokens.mjs && node scripts/patterns.mjs && node scripts/avatar.mjs \"Christian Bayquen\" 0 > assets/avatar-christian-bayquen.svg",
+    "test": "cd svelte && node --test test/*.test.mjs"
   }
 }
