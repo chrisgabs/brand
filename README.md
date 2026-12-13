@@ -4,6 +4,20 @@ The personal brand of Christian Bayquen, written down so any tool or person can 
 
 The look is called **Blueprint**: flat, thin-lined, square-cornered, set on a faint engineer's grid, with monospace labels and one teal accent.
 
+## Install from git
+
+```
+npm install github:chrisgabs/brand#main
+```
+
+```js
+import { Button } from 'bayquen-brand';       // Svelte 5 components (svelte is a peer dependency)
+import 'bayquen-brand/tokens.css';            // CSS variables
+import 'bayquen-brand/fonts.css';             // web fonts
+```
+
+Tailwind preset: `bayquen-brand/tailwind-preset`.
+
 ## What is in here
 
 | Path | What it is |

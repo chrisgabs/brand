@@ -4,6 +4,22 @@
   "private": true,
   "description": "Personal brand design system: Blueprint tokens, guidelines and assets.",
   "type": "module",
+  "svelte": "./svelte/index.js",
+  "exports": {
+    ".": { "svelte": "./svelte/index.js", "default": "./svelte/index.js" },
+    "./svelte/avatar": "./svelte/avatar.js",
+    "./svelte/pagination": "./svelte/pagination.js",
+    "./svelte/*.svelte": "./svelte/*.svelte",
+    "./svelte/*.js": "./svelte/*.js",
+    "./dist/*": "./dist/*",
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["svelte/*.svelte", "svelte/*.js", "svelte/README.md", "dist/", "assets/", "tokens/"],
+  "peerDependencies": { "svelte": "^5.0.0" },
   "scripts": {
     "build": "node scripts/build-tokens.mjs && node scripts/patterns.mjs && node scripts/avatar.mjs \"Christian Bayquen\" 0 > assets/avatar-christian-bayquen.svg",
     "test": "cd svelte && node --test test/*.test.mjs"
